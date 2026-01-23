@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -9,13 +9,34 @@
 
 <body>
     <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #f44336;
+            --background-color: #f9f9f9;
+            --text-color: #333;
+
+            --bg-0: #F9F9F9;
+            --bg-1: #FFFFFF;
+
+            --font-h2: #002D4B;
+
+
+        }
+
+        body {
+            background-color: var(--bg-0);
+        }
+
         .body-container {
+
             font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
         }
 
         .container-dados {
-            background-color: aqua;
-            width: 90%;
+            background-color: var(--bg-1);
+            border-radius: 4px;
+            box-shadow: 0 0 4px #00000010;
+
             height: auto;
             margin: 20px;
             padding: 10px;
@@ -30,35 +51,99 @@
         }
 
         .table-titulo {
-            background-color: lightgreen;
+            padding: 5px 8px;
+            font-size: 20px;
+            color: var(--font-h2);
             font-weight: bold;
             text-align: left;
-            padding: 5px;
-            margin: 5px;
-
             width: 100%;
-
         }
 
-        th,
-        td {
-            border: 1px solid black;
-            padding: 8px;
+        .th-name,
+        .td-name-exib {
+            width: 50%;
+            padding: 5px 8px;
+        }
+
+        .container-titulo {
+            padding: 5px 8px;
+            font-size: 24px;
+            color: var(--font-h2);
+            font-weight: bold;
             text-align: left;
         }
+
 
         .container-texto {
             font-size: 16px;
             margin: 10px 0;
-            background-color: lightpink;
+            padding: 5px 8px;
+
         }
 
         .nome-exib {
             font-weight: bold;
         }
+
+        .loading {
+            display: none;
+            color: #666;
+            font-style: italic;
+        }
+
+        .error {
+            display: none;
+            color: red;
+            font-weight: bold;
+            background-color: #ffe6e6;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 4px;
+        }
+
+        .table-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .titulares-section,
+        .suplentes-section {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+
+        }
+
+        tbody tr {
+            background-color: #f9f9f9;
+
+            border-bottom: 2px solid #ffffff;
+
+
+        }
+
+        tbody tr:hover {
+            background-color: #f0f0f0;
+        }
     </style>
+
+    <div class="error" id="errorElement"></div>
+    <div class="loading" id="loadingElement">Carregando dados...</div>
+
     <div class="body-container">
+        <div style="margin: 20px; display: flex; gap: 10px; align-items: center;">
+            <label for="ufSelect" style="font-weight: bold;">Selecione o Estado para visualizar o conselho</label>
+            <select id="ufSelect" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+                <option value="">Escolha uma UF</option>
+            </select>
+        </div>
         <div class="container-dados">
+
             <h2 class="container-titulo">Conselho de usuários</h2>
             <br>
             <p class="container-texto">
@@ -78,49 +163,285 @@
                 avaliar e sugerir ações de saúde voltadas para a proteção, promoção, recuperação e reabilitação.
             </p>
         </div>
-        <div class="container-dados">
-            <p class="container-texto">Composição</p>
 
+        <div class="container-dados" id="composicao" style="display: none;">
+            <h2 class="container-titulo">Composição</h2>
             <br>
+            <p class="container-texto"> <b> Coordenador(a):</b> <span id="cordenador">Carregando...</span></p>
+            <p class="container-texto"><b>Vice-Coordenador(a): </b><span id="vice-cordenador">Carregando...</span></p>
+            <p class="container-texto"><b>1º Secretário(a): </b><span id="secretario_1">Carregando...</span></p>
+            <p class="container-texto" id="paragrafo-secretario-2"><b>2º Secretário(a): </b><span id="secretario_2">Carregando...</span></p>
 
-            <p class="container-texto"> Cordenador: Leandro Vieira Chiesa</p>
-            <p class="container-texto">Vice-Coordenador(a): Dioleno Sales Moraes</p>
-            <p class="container-texto">1º Secretario(a): Michela Lima Dias</p>
+            <div class="table-container">
+                <div class="titulares-section">
+                    <p class="table-titulo">Titulares</p>
+                    <table class="table-titulares" id="tabelaTitulares">
+                        <thead>
+                            <tr>
+                                <th class="th-name">Nome:</th>
+                                <th class="th-rep">Representante da(o):</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-titulares">
+                        </tbody>
+                    </table>
+                </div>
 
-        </div>
-
-        <div class="container-dados" style="display: flex;">
-            <div class="container-titulares">
-                <p class="table-titulo">Titulares</p>
-                <table class="table-titulares">
-                    <tr>
-                        <th class="th-name">Nome:</th>
-                        <th class="th-rep">Representante da(o):</th>
-                    </tr>
-                    <tr>
-                        <td class="td-name-exib">Leandro Vieira Chiesa</td>
-                        <td class="td-rep-exib">Coordenador</td>
-                    </tr>
-                    
-                </table>
-            </div>
- 
-            <div class="container-suplentes">
-                <p class="table-titulo">Suplentes</p>
-                <table class="table-suplentes">
-                    <tr>
-                        <th class="th-name">Nome:</th>
-                        <th class="th-rep">Representante da(o):</th>
-                    </tr>
-                    <tr>
-                        <td class="td-name-exib">Leandro Vieira Chiesa</td>
-                        <td class="td-rep-exib">Coordenador</td>
-                    </tr>
-                    
-                </table>
+                <div class="suplentes-section">
+                    <p class="table-titulo">Suplentes</p>
+                    <table class="table-suplentes" id="tabelaSuplentes">
+                        <thead>
+                            <tr>
+                                <th class="th-name">Nome:</th>
+                                <th class="th-rep">Representante da(o):</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-suplentes">
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
+
+    <script>
+        // Elementos do DOM
+        const errorElement = document.getElementById('errorElement');
+        const loadingElement = document.getElementById('loadingElement');
+        const tbodyTitulares = document.getElementById('tbody-titulares');
+        const tbodySuplentes = document.getElementById('tbody-suplentes');
+        const coordenadorSpan = document.getElementById('cordenador');
+        const viceCoordenadorSpan = document.getElementById('vice-cordenador');
+        const secretario_1Span = document.getElementById('secretario_1');
+        const secretarioSpan = document.getElementById('secretario_2');
+        const ufSelect = document.getElementById('ufSelect');
+        const composicaoDiv = document.getElementById('composicao');
+
+        let dadosGovernanca = {
+            titulares: [],
+            suplentes: [],
+            coordenador: '',
+            vice_coordenador: '',
+            secretario_1: '',
+            secretario_2: ''
+        };
+
+        let dadosOriginais = {
+            titulares: [],
+            suplentes: [],
+            composicao: {}
+        };
+
+        // Função para extrair UFs únicas
+        function extrairUFs() {
+            const ufs = new Set();
+            [...dadosOriginais.titulares, ...dadosOriginais.suplentes].forEach(item => {
+                if (item.uf) {
+                    ufs.add(item.uf);
+                }
+            });
+            return Array.from(ufs).sort();
+        }
+
+        // Função para popular o dropdown de UFs
+        function popularDropdownUFs() {
+            const ufs = extrairUFs();
+            ufs.forEach(uf => {
+                const option = document.createElement('option');
+                option.value = uf;
+                option.textContent = uf.toUpperCase();
+                ufSelect.appendChild(option);
+            });
+        }
+
+        // Função para filtrar dados por UF
+        function filtrarPorUF(ufSelecionada) {
+            if (ufSelecionada === '') {
+                // Não mostrar dados - manter vazio e esconder composição
+                dadosGovernanca.titulares = [];
+                dadosGovernanca.suplentes = [];
+                dadosGovernanca.coordenador = '';
+                dadosGovernanca.vice_coordenador = '';
+                dadosGovernanca.secretario_1 = '';
+                dadosGovernanca.secretario_2 = '';
+                composicaoDiv.style.display = 'none';
+            } else {
+                // Filtrar por UF e mostrar composição
+                dadosGovernanca.titulares = dadosOriginais.titulares.filter(item => item.uf === ufSelecionada);
+                dadosGovernanca.suplentes = dadosOriginais.suplentes.filter(item => item.uf === ufSelecionada);
+                
+                // Carregar dados de composição
+                if (dadosOriginais.composicao[ufSelecionada]) {
+                    const comp = dadosOriginais.composicao[ufSelecionada];
+                    dadosGovernanca.coordenador = comp.coordenador || '';
+                    dadosGovernanca.vice_coordenador = comp.vice_coordenador || '';
+                    dadosGovernanca.secretario_1 = comp.secretario_1 || '';
+                    dadosGovernanca.secretario_2 = comp.secretario_2 || '';
+                }
+                
+                composicaoDiv.style.display = 'block';
+            }
+            exibirDados();
+        }
+
+        // Evento do dropdown de UF
+        ufSelect.addEventListener('change', (e) => {
+            filtrarPorUF(e.target.value);
+        });
+
+        // Função para carregar o CSV
+        async function loadCSV() {
+            try {
+                loadingElement.style.display = 'block';
+                errorElement.style.display = 'none';
+                errorElement.textContent = '';
+
+                // Carregar ambos os CSVs
+                const response1 = await fetch('data/dados_gov_corp - titulares -suplentes.csv');
+                const response2 = await fetch('data/dados_gov_corp - composicao.csv');
+
+                if (!response1.ok || !response2.ok) {
+                    throw new Error(`Erro ao carregar dados`);
+                }
+
+                const csvData1 = await response1.text();
+                const csvData2 = await response2.text();
+                
+                processCSV(csvData1);
+                processComposicao(csvData2);
+
+            } catch (error) {
+                console.error('Erro ao carregar CSV:', error);
+                errorElement.textContent = `Erro ao carregar dados: ${error.message}`;
+                errorElement.style.display = 'block';
+                loadingElement.style.display = 'none';
+            }
+        }
+
+        // Função para processar o CSV
+        function processCSV(csvData) {
+            console.log('CSV carregado com sucesso');
+
+            const lines = csvData.split('\n');
+            dadosGovernanca.titulares = [];
+            dadosGovernanca.suplentes = [];
+            dadosOriginais.titulares = [];
+            dadosOriginais.suplentes = [];
+
+            // Pular cabeçalho (primeira linha)
+            for (let i = 1; i < lines.length; i++) {
+                if (lines[i].trim() === '') continue;
+
+                const columns = lines[i].split(';');
+                if (columns.length >= 4) {
+                    const nome = columns[0]?.trim() || "";
+                    const representante = columns[1]?.trim() || "";
+                    const uf = columns[2]?.trim() || "";
+                    const tipo = columns[3]?.trim() || "";
+
+                    const registro = {
+                        nome: nome,
+                        representante: representante,
+                        uf: uf
+                    };
+
+                    if (tipo.toLowerCase() === 'titulares') {
+                        dadosGovernanca.titulares.push(registro);
+                        dadosOriginais.titulares.push(registro);
+                    } else if (tipo.toLowerCase() === 'suplentes') {
+                        dadosGovernanca.suplentes.push(registro);
+                        dadosOriginais.suplentes.push(registro);
+                    }
+                }
+            }
+
+            console.log('Titulares:', dadosGovernanca.titulares.length);
+            console.log('Suplentes:', dadosGovernanca.suplentes.length);
+
+            // Popular dropdown de UFs
+            popularDropdownUFs();
+
+            // Não exibir dados até o usuário selecionar uma UF
+            loadingElement.style.display = 'none';
+        }
+
+        // Função para processar o CSV de composição
+        function processComposicao(csvData) {
+            console.log('CSV de composição carregado com sucesso');
+
+            const lines = csvData.split('\n');
+            dadosOriginais.composicao = {};
+
+            // Pular cabeçalho (primeira linha)
+            for (let i = 1; i < lines.length; i++) {
+                if (lines[i].trim() === '') continue;
+
+                const columns = lines[i].split(';');
+                if (columns.length >= 5) {
+                    const coordenador = columns[0]?.trim() || "";
+                    const vice_coordenador = columns[1]?.trim() || "";
+                    const secretario_1 = columns[2]?.trim() || "";
+                    const secretario_2 = columns[3]?.trim() || "";
+                    const uf = columns[4]?.trim() || "";
+
+                    dadosOriginais.composicao[uf] = {
+                        coordenador: coordenador,
+                        vice_coordenador: vice_coordenador,
+                        secretario_1: secretario_1,
+                        secretario_2: secretario_2
+                    };
+                }
+            }
+
+            console.log('Composição carregada:', Object.keys(dadosOriginais.composicao).length, 'estados');
+        }
+
+        // Função para exibir os dados nas tabelas
+        function exibirDados() {
+            // Limpar tabelas
+            tbodyTitulares.innerHTML = '';
+            tbodySuplentes.innerHTML = '';
+
+            // Preencher tabela de titulares
+            dadosGovernanca.titulares.forEach(titular => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="td-name-exib">${titular.nome}</td>
+                    <td class="td-rep-exib">${titular.representante}</td>
+                `;
+                tbodyTitulares.appendChild(row);
+            });
+
+            // Preencher tabela de suplentes
+            dadosGovernanca.suplentes.forEach(suplente => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="td-name-exib">${suplente.nome}</td>
+                    <td class="td-rep-exib">${suplente.representante}</td>
+                `;
+                tbodySuplentes.appendChild(row);
+            });
+
+            // Exibir composição
+            coordenadorSpan.textContent = dadosGovernanca.coordenador || 'N/A';
+            viceCoordenadorSpan.textContent = dadosGovernanca.vice_coordenador || 'N/A';
+            document.getElementById('secretario_1').textContent = dadosGovernanca.secretario_1 || 'N/A';
+            document.getElementById('secretario_2').textContent = dadosGovernanca.secretario_2 || 'N/A';
+
+            // Ocultar ou mostrar 2º Secretário baseado em dados
+            const paragrafo2Sec = document.getElementById('paragrafo-secretario-2');
+            if (dadosGovernanca.secretario_2 && dadosGovernanca.secretario_2.toLowerCase() !== 'cargo vago') {
+                paragrafo2Sec.style.display = 'block';
+            } else {
+                paragrafo2Sec.style.display = 'none';
+            }
+        }
+
+        // Inicializar ao carregar a página
+        window.addEventListener('DOMContentLoaded', () => {
+            loadCSV();
+        });
+    </script>
 </body>
 
 </html>
