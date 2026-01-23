@@ -310,7 +310,12 @@
                 errorElement.textContent = '';
 
                 // Carregar ambos os CSVs
+
+                // arquivo local = data/dados_gov_corp - titulares -suplentes.csv
+                // arquivo WP = https://www.cassi.com.br//wp-content/uploads/2026/01/dados_gov_corp-titulares-suplentes.csv
                 const response1 = await fetch('data/dados_gov_corp - titulares -suplentes.csv');
+                 // arquivo local = data/dados_gov_corp - composicao.csv
+                // arquivo WP = https://www.cassi.com.br//wp-content/uploads/2026/01/dados_gov_corp-composicao.csv
                 const response2 = await fetch('data/dados_gov_corp - composicao.csv');
 
                 if (!response1.ok || !response2.ok) {
