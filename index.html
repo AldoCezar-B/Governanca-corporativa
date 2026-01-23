@@ -1,13 +1,25 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Governança Corporativa</title>
-</head>
+<!-- wp:code -->
+<pre class="wp-block-code"><code></code></pre>
+<!-- /wp:code -->
+
+<!-- wp:html -->
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code></code></pre>
+<!-- /wp:code -->
+
+<!-- wp:html -->
 
 <body>
+
+
     <style>
         :root {
             --primary-color: #4CAF50;
@@ -170,7 +182,8 @@
             <p class="container-texto"> <b> Coordenador(a):</b> <span id="cordenador">Carregando...</span></p>
             <p class="container-texto"><b>Vice-Coordenador(a): </b><span id="vice-cordenador">Carregando...</span></p>
             <p class="container-texto"><b>1º Secretário(a): </b><span id="secretario_1">Carregando...</span></p>
-            <p class="container-texto" id="paragrafo-secretario-2"><b>2º Secretário(a): </b><span id="secretario_2">Carregando...</span></p>
+            <p class="container-texto" id="paragrafo-secretario-2"><b>2º Secretário(a): </b><span
+                    id="secretario_2">Carregando...</span></p>
 
             <div class="table-container">
                 <div class="titulares-section">
@@ -269,7 +282,7 @@
                 // Filtrar por UF e mostrar composição
                 dadosGovernanca.titulares = dadosOriginais.titulares.filter(item => item.uf === ufSelecionada);
                 dadosGovernanca.suplentes = dadosOriginais.suplentes.filter(item => item.uf === ufSelecionada);
-                
+
                 // Carregar dados de composição
                 if (dadosOriginais.composicao[ufSelecionada]) {
                     const comp = dadosOriginais.composicao[ufSelecionada];
@@ -278,7 +291,7 @@
                     dadosGovernanca.secretario_1 = comp.secretario_1 || '';
                     dadosGovernanca.secretario_2 = comp.secretario_2 || '';
                 }
-                
+
                 composicaoDiv.style.display = 'block';
             }
             exibirDados();
@@ -306,7 +319,7 @@
 
                 const csvData1 = await response1.text();
                 const csvData2 = await response2.text();
-                
+
                 processCSV(csvData1);
                 processComposicao(csvData2);
 
@@ -444,4 +457,14 @@
     </script>
 </body>
 
-</html>
+</body>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
